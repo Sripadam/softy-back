@@ -6,22 +6,20 @@ import cors from 'cors';
 dotenv.config();
 const allowedOrigins = [
     'http://localhost:5173',                   // Local development URL
-    'https://softy-front.vercel.app/'//'https://your-frontend-project.vercel.app' // Replace with your actual Vercel domain
+    'https://softy-front.vercel.app'//'https://your-frontend-project.vercel.app' // Replace with your actual Vercel domain
 ];
 const corsOptions = {
-    // 1. Specify the exact origin URL of your client application.
-    // This replaces the forbidden default '*' wildcard.
-    origin: allowedOrigins,
-    
-    // 2. Explicitly enable credentials (cookies, auth headers, etc.).
-    // This allows the browser to read the response.
-    credentials: true,
-    
-    // 3. (Optional but good practice) Define the HTTP methods your API supports.
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    
-    // 4. (Optional) Define the headers your client is allowed to send.
-    allowedHeaders: ['Content-Type', 'Authorization'],
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true); // allow requests like Postman
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    } else {
+      return callback(new Error("Not allowed by CORS"));
+    }
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
 };
 const app = express();
 app.use(cors(corsOptions));
