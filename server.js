@@ -4,11 +4,14 @@ import routes from "./routes/index.js";
 import mongoose from "mongoose";
 import cors from 'cors';
 dotenv.config();
-const allowedOrigin = 'http://localhost:5173';
+const allowedOrigins = [
+    'http://localhost:5173',                   // Local development URL
+    'https://softy-front.vercel.app/'//'https://your-frontend-project.vercel.app' // Replace with your actual Vercel domain
+];
 const corsOptions = {
     // 1. Specify the exact origin URL of your client application.
     // This replaces the forbidden default '*' wildcard.
-    origin: allowedOrigin,
+    origin: allowedOrigins,
     
     // 2. Explicitly enable credentials (cookies, auth headers, etc.).
     // This allows the browser to read the response.
